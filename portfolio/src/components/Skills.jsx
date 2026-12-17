@@ -22,6 +22,9 @@ import {
   FaDesktop,
   FaExchangeAlt,
   FaRobot,
+  FaCloud,
+  FaPlug,
+  FaCogs,
 } from "react-icons/fa";
 import {
   SiSpringboot,
@@ -30,24 +33,25 @@ import {
   SiMysql,
   SiPostman,
   SiJquery,
-  SiYii,
-  SiJsonwebtokens,
-  SiPhpmyadmin,
+  SiElectron,
   SiGithubcopilot,
   SiGooglegemini,
   SiOpenai,
+  SiSubversion,
+  SiEclipseide,
+  SiCpanel,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import { LuMousePointer, LuWind } from "react-icons/lu";
+import Reveal from "./Reveal";
 
 const featuredSkills = [
+  { name: "React.js", icon: <FaReact /> },
   { name: "Java", icon: <FaJava /> },
   { name: "Spring Boot", icon: <SiSpringboot /> },
-  { name: "React.js", icon: <FaReact /> },
   { name: "Node.js", icon: <FaNodeJs /> },
   { name: "MySQL", icon: <SiMysql /> },
   { name: "JavaScript", icon: <FaJs /> },
-  { name: "Git", icon: <FaGitAlt /> },
 ];
 
 const skillGroups = [
@@ -73,7 +77,7 @@ const skillGroups = [
       { name: "CSS", icon: <FaCss3Alt /> },
       { name: "jQuery", icon: <SiJquery /> },
       { name: "AJAX", icon: <FaExchangeAlt /> },
-      { name: "Yii2", icon: <SiYii /> },
+      { name: "Electron.js", icon: <SiElectron /> },
     ],
   },
   {
@@ -86,7 +90,7 @@ const skillGroups = [
       { name: "Node.js", icon: <FaNodeJs /> },
       { name: "Express.js", icon: <SiExpress /> },
       { name: "REST APIs", icon: <FaExchangeAlt /> },
-      { name: "JWT", icon: <SiJsonwebtokens /> },
+      { name: "JDBC", icon: <FaPlug /> },
     ],
   },
   {
@@ -95,8 +99,6 @@ const skillGroups = [
     accent: "#22d3ee",
     skills: [
       { name: "MySQL", icon: <SiMysql /> },
-      { name: "PHPMyAdmin", icon: <SiPhpmyadmin /> },
-      { name: "MySQL Workbench", icon: <SiMysql /> },
     ],
   },
   {
@@ -106,7 +108,19 @@ const skillGroups = [
     skills: [
       { name: "DSA", icon: <FaSitemap /> },
       { name: "OOP", icon: <FaCubes /> },
+      { name: "Multithreading", icon: <FaCogs /> },
       { name: "Operating Systems", icon: <FaDesktop /> },
+    ],
+  },
+  {
+    title: "Hosting & Deployment",
+    icon: <FaCloud />,
+    accent: "#34d399",
+    skills: [
+      { name: "cPanel", icon: <SiCpanel /> },
+      { name: "Website Hosting", icon: <FaCloud /> },
+      { name: "Project Deployment", icon: <FaServer /> },
+      { name: "Server & Database Setup", icon: <FaDatabase /> },
     ],
   },
   {
@@ -117,8 +131,11 @@ const skillGroups = [
       { name: "Git", icon: <FaGitAlt /> },
       { name: "GitHub", icon: <FaGithub /> },
       { name: "Postman", icon: <SiPostman /> },
-      { name: "VS Code", icon: <VscVscode /> },
+      { name: "SVN", icon: <SiSubversion /> },
+      { name: "Eclipse", icon: <SiEclipseide /> },
       { name: "STS", icon: <SiSpring /> },
+      { name: "VS Code", icon: <VscVscode /> },
+      { name: "MySQL Workbench", icon: <SiMysql /> },
     ],
   },
   {
@@ -129,9 +146,11 @@ const skillGroups = [
     skills: [
       { name: "Cursor", icon: <LuMousePointer /> },
       { name: "GitHub Copilot", icon: <SiGithubcopilot /> },
-      { name: "Antigravity", icon: <SiGooglegemini /> },
       { name: "Windsurf", icon: <LuWind /> },
       { name: "Codex", icon: <SiOpenai /> },
+      { name: "ChatGPT", icon: <SiOpenai /> },
+      { name: "Google Gemini", icon: <SiGooglegemini /> },
+      { name: "Antigravity", icon: <FaRobot /> },
     ],
   },
 ];
@@ -140,27 +159,29 @@ function Skills() {
   return (
     <section id="skills" className="skills">
       <BackgroundLayer image="skill2.jpg" position="center 40%" />
-      <div className="container fade-in-up">
+      <div className="container">
         <h2 className="section-title">My Skills</h2>
         <p className="skills-intro">
           Technologies and tools I use to design, build, and ship full-stack applications.
         </p>
 
-        <div className="skills-featured">
+        <Reveal className="skills-featured">
           {featuredSkills.map((skill) => (
             <div key={skill.name} className="featured-skill" title={skill.name}>
               <span className="featured-skill-icon">{skill.icon}</span>
               <span>{skill.name}</span>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         <div className="skills-categories">
-          {skillGroups.map((group) => (
-            <article
+          {skillGroups.map((group, index) => (
+            <Reveal
+              as="article"
               key={group.title}
               className={`skill-category${group.wide ? " skill-category-wide" : ""}`}
               style={{ "--accent": group.accent }}
+              delay={index * 70}
             >
               <header className="skill-category-header">
                 <span className="skill-category-icon">{group.icon}</span>
@@ -174,7 +195,7 @@ function Skills() {
                   </div>
                 ))}
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

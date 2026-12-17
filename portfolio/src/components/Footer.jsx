@@ -1,6 +1,7 @@
 import React from "react";
 import "./Footer.css";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import BackgroundLayer from "./BackgroundLayer";
 
 function Footer() {
@@ -9,7 +10,7 @@ function Footer() {
       <BackgroundLayer image="contact1.jpg" position="center center" />
       <div className="footer-content">
         <p className="footer-text">
-          © {new Date().getFullYear()} <span className="highlight">Tilak Saurabh</span> | Designed & Developed with ❤️
+          © {new Date().getFullYear()} <span className="highlight">Saurabh Tilak</span> | Designed & Developed with ❤️
         </p>
 
         <div className="footer-icons">
@@ -37,6 +38,15 @@ function Footer() {
             aria-label="Email"
           >
             <FaEnvelope />
+          </a>
+          <a
+            href="https://leetcode.com/u/Saurabh_Tilak/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="icon-link"
+            aria-label="LeetCode"
+          >
+            <SiLeetcode />
           </a>
         </div>
       </div>

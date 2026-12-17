@@ -1,6 +1,7 @@
 import React from "react";
 import { TypeAnimation } from "react-type-animation";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import BackgroundLayer from "./BackgroundLayer";
 import "./Hero.css";
 
@@ -8,20 +9,20 @@ function Hero() {
   return (
     <section id="hero" className="hero">
       <BackgroundLayer image="exp1.jpg" position="center 38%" eager />
-      <div className="container hero-container fade-in-up">
+      <div className="container hero-container">
         <h1>
-          Hi, I'm <span className="highlight">Tilak Saurabh</span>
+          Hi, I'm <span className="highlight">Saurabh Tilak</span>
         </h1>
 
-        <p className="hero-title">Java Backend Developer | Full Stack Developer</p>
+        <p className="hero-title">Full Stack Developer · React.js, Java, Spring Boot, Node.js, MySQL</p>
 
         <TypeAnimation
           sequence={[
-            "Full Stack Developer 💻",
+            "Full Stack Developer",
             2000,
-            "Java Backend Developer ☕",
+            "React.js & Java",
             2000,
-            "MERN Stack Developer 🚀",
+            "Spring Boot & Node.js",
             2000,
           ]}
           speed={50}
@@ -30,11 +31,10 @@ function Hero() {
         />
 
         <p className="intro-text">
-          Java Developer with hands-on experience designing and developing web
-          applications using Core Java, Spring Boot, Spring MVC, REST APIs, and
-          MySQL. Strong foundation in OOP, Data Structures, SQL, and the SDLC.
-          Focused on building scalable, high-performance software and
-          contributing to real-world product teams.
+          I build and deploy web applications with Java, Spring Boot, React.js,
+          Node.js, and MySQL. My work includes REST APIs, third-party
+          integrations, and live client products. I have solved 300+ problems
+          on LeetCode.
         </p>
 
         <div className="hero-buttons">
@@ -54,6 +54,9 @@ function Hero() {
           </a>
           <a href="mailto:saurabhtilak05@gmail.com" aria-label="Email">
             <FaEnvelope />
+          </a>
+          <a href="https://leetcode.com/u/Saurabh_Tilak/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+            <SiLeetcode />
           </a>
         </div>
       </div>

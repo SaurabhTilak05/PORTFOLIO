@@ -75,7 +75,6 @@
   display: flex;
   flex-direction: column;
   gap: 26px;
-  animation: fadeInUp 1.5s ease;
 }
 
 .contact-info-heading {
@@ -190,7 +189,6 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  animation: fadeInUp 1.5s ease;
 }
 
 .form-group {
@@ -326,7 +324,16 @@
 
 @media (max-width: 768px) {
   .contact-title {
-    font-size: 2rem;
+    font-size: clamp(1.7rem, 7vw, 2rem);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 16px;
+  }
+
+  .btn.send-btn {
+    width: min(100%, 280px);
   }
 
   .contact-info,

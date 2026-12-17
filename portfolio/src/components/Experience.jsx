@@ -2,6 +2,7 @@ import React from "react";
 import "./Experience.css";
 import { FaBriefcase, FaMapMarkerAlt, FaTrophy } from "react-icons/fa";
 import BackgroundLayer from "./BackgroundLayer";
+import Reveal from "./Reveal";
 
 const experiences = [
   {
@@ -11,16 +12,16 @@ const experiences = [
     location: "Pune",
     current: true,
     accent: "#00c9a7",
-    tech: ["GoTax", "eCashbook", "Client Delivery"],
+    tech: ["PostMySiteAI", "Club Rummy", "GoTax", "eCashbook"],
     responsibilities: [
-      "Implemented business validation logic and workflow enhancements based on client requirements.",
-      "Developed reusable components and improved existing modules for better maintainability.",
-      "Participated in requirement analysis, code reviews, testing, and deployment activities.",
-      "Troubleshot production issues while ensuring minimal impact on users.",
-      "Worked closely with QA and business teams to deliver timely, high-quality releases.",
+      "Worked on PostMySiteAI, a social publishing product for Facebook, Instagram, LinkedIn, and X.",
+      "Inside PostMySiteAI, built Google Ads and Meta Ads campaign workflows and an OpenAI feature that writes posts and ad copy from client details.",
+      "Worked on GoTax and eCashbook: business validations, access control, workflows, and issue resolution.",
+      "Tested, debugged, and deployed across local, staging, and live environments.",
+      "Checked Club Rummy APK builds and coordinated release validation with testers.",
     ],
     achievements: [
-      "Contributed to continuous improvement by identifying and fixing performance and usability issues.",
+      "Shipped Google Ads, Meta Ads, and OpenAI content generation as part of the live PostMySiteAI product.",
     ],
   },
   {
@@ -29,16 +30,16 @@ const experiences = [
     company: "Creazione Software",
     location: "Pune",
     accent: "#6c63ff",
-    tech: ["Spring Boot", "React.js", "MySQL", "REST APIs", "Node.js", "JWT", "Nodemailer"],
+    tech: ["Java", "Spring Boot", "React.js", "MySQL", "REST APIs", "Postman"],
     responsibilities: [
-      "Developed and maintained a full-stack Online Job Portal (Quick Start Career) using Spring Boot, React.js, and MySQL.",
-      "Designed secure RESTful APIs for Job Seeker, HR, and Admin modules.",
-      "Built responsive UI with React.js, HTML, CSS, and JavaScript.",
-      "Integrated MySQL with backend services and optimized queries for performance.",
-      "Collaborated using GitHub, Postman, and Agile practices across development and testing.",
+      "Developed and maintained the Quick Start Career job portal with Java, Spring Boot, React.js, and MySQL.",
+      "Designed REST APIs for the Job Seeker, HR, and Admin modules.",
+      "Built responsive React interfaces and connected them to those APIs.",
+      "Designed and optimized MySQL structures and queries.",
+      "Tested APIs in Postman, fixed bugs, and took part in testing and deployment.",
     ],
     achievements: [
-      "Delivered a live production portal at quickstartcareer.in with role-based access and notifications.",
+      "Delivered the live portal at quickstartcareer.in.",
     ],
   },
   {
@@ -49,14 +50,14 @@ const experiences = [
     accent: "#3b82f6",
     tech: ["Core Java", "Spring Boot", "Node.js", "React.js", "MySQL", "REST APIs"],
     responsibilities: [
-      "Completed training covering Core Java, OOP, Spring Boot, Node.js, JavaScript, MySQL, Collections, Multithreading, and REST APIs.",
-      "Developed full-stack applications with Spring Boot, Node.js, React.js, and MySQL.",
-      "Designed RESTful APIs and integrated frontend with backend modules.",
-      "Applied OOP and Collections Framework for maintainable Java applications.",
-      "Built responsive UIs with HTML, CSS, JavaScript, and React.js.",
+      "Completed practical training in Core Java, Spring Boot, Node.js, React.js, JavaScript, and MySQL.",
+      "Built full-stack applications by connecting frontend, backend, and database.",
+      "Designed REST APIs with Spring Boot and Node.js.",
+      "Applied OOP, the Collections Framework, and multithreading.",
+      "Built responsive interfaces with HTML, CSS, JavaScript, and React.js.",
     ],
     achievements: [
-      "Gained hands-on experience across backend, frontend integration, debugging, and version control with Git.",
+      "Practiced debugging, testing, database work, and version control with Git on those applications.",
     ],
   },
 ];
@@ -65,18 +66,20 @@ function Experience() {
   return (
     <section id="experience" className="experience">
       <BackgroundLayer image="exp.jpg" position="center 28%" />
-      <div className="container fade-in-up">
+      <div className="container">
         <h2 className="section-title">Experience</h2>
         <p className="experience-intro">
-          A timeline of roles where I built full-stack products, shipped client features, and grew as a software developer.
+          Live client products at Sparken, a production job portal at Creazione, and full-stack training at Giri’s TECH HUB.
         </p>
 
         <div className="experience-timeline">
-          {experiences.map((exp) => (
-            <article
+          {experiences.map((exp, index) => (
+            <Reveal
+              as="article"
               key={`${exp.company}-${exp.year}`}
               className={`experience-card${exp.current ? " is-current" : ""}`}
               style={{ "--accent": exp.accent }}
+              delay={index * 120}
             >
               <span className="experience-marker" aria-hidden="true">
                 <FaBriefcase />
@@ -125,7 +128,7 @@ function Experience() {
                   </div>
                 </div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

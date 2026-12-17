@@ -122,6 +122,15 @@
     0 0 22px color-mix(in srgb, var(--accent, #00c9a7) 28%, transparent);
 }
 
+.experience-card.is-current .experience-marker {
+  animation: markerPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes markerPulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(9, 9, 10, 0.85), 0 0 0 0 rgba(0, 201, 167, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(9, 9, 10, 0.85), 0 0 0 14px rgba(0, 201, 167, 0); }
+}
+
 .experience-card.is-current .experience-card-inner {
   background: rgba(0, 201, 167, 0.08);
   border-color: rgba(0, 201, 167, 0.28);
@@ -322,5 +331,17 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+  }
+
+  .experience-timeline {
+    padding-left: 26px;
+  }
+
+  .experience-chip {
+    max-width: 100%;
+  }
+
+  .experience .section-title {
+    font-size: 1.7rem;
   }
 }

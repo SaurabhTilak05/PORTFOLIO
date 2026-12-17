@@ -1,66 +1,87 @@
-import React from "react";
+import React, { useRef } from "react";
 import "./Projects.css";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import diwaliImg from "../assets/diwali.png";
 import BackgroundLayer from "./BackgroundLayer";
+import Reveal from "./Reveal";
 
 function Projects() {
+  const railRef = useRef(null);
   const projects = [
     {
-      title: "Online Job Portal (Quick Start Career)",
+      title: "PostMySiteAI",
+      kind: "Client product",
+      featured: true,
       description:
-        "A full-stack job portal with role-based access for Job Seekers, HR, and Admin. Built with secure REST APIs, MySQL integration, and a responsive React UI.",
-      tech: "Spring Boot • React.js • MySQL • Node.js • Express.js • JWT • Nodemailer",
+        "Social media management and advertising platform. Users publish content and run ad campaigns from client and staff panels.",
+      tech: ["React.js", "JavaScript", "PHP", "MySQL", "REST APIs"],
       features: [
-        "Role-based modules (Seeker, HR, Admin)",
-        "Secure REST APIs & authentication",
-        "Email notifications & live deployment",
+        "Publishing to Facebook, Instagram, and LinkedIn",
+        "Google Ads and Meta Ads campaigns built into this product",
+        "OpenAI post and ad-copy generation built into this product",
+      ],
+      note: "Live client product at Sparken IT Solution.",
+    },
+    {
+      title: "Employee Management System",
+      kind: "Full stack",
+      description:
+        "Full-stack employee records app with Spring Boot APIs, a React UI, and MySQL through JDBC.",
+      tech: ["Spring Boot", "Spring MVC", "React.js", "MySQL", "JDBC", "REST API"],
+      features: [
+        "Complete CRUD for employee records",
+        "Controller, service, and data-access layers",
+        "Validation, exception handling, and Postman checks",
+      ],
+      github: "https://github.com/SaurabhTilak05/EmployeeManagementSystem",
+    },
+    {
+      title: "Online Job Portal (Quick Start Career)",
+      kind: "Live product",
+      description:
+        "Full-stack job portal for Job Seekers, HR, and Admin, with REST APIs, a React UI, and MySQL.",
+      tech: ["Java", "Spring Boot", "React.js", "MySQL", "REST APIs"],
+      features: [
+        "APIs for Seeker, HR, and Admin",
+        "React screens connected to those APIs",
+        "Optimized MySQL and Postman testing",
       ],
       liveLink: "https://quickstartcareer.in/",
       github: "https://github.com/SaurabhTilak05/OnlineJobPortalApplication",
     },
     {
       title: "Jewelry Shop Management System",
+      kind: "Desktop app",
       description:
-        "Desktop application for daily inventory, billing, and sales operations. Deployed on the client's local system for real business use.",
-      tech: "Electron.js • React.js • Node.js • Express.js • MySQL",
+        "Standalone desktop app the client uses every day for inventory, billing, and sales.",
+      tech: ["Electron.js", "React.js", "Node.js", "Express.js", "MySQL"],
       features: [
-        "Invoice generation & sales history",
-        "Product, customer & payment management",
-        "Standalone desktop deployment",
+        "Invoices, sales history, payments, and reports",
+        "REST APIs for products, customers, billing, and sales",
+        "Deployed on the client’s own machine",
       ],
-      github: "https://github.com/SaurabhTilak05",
+      note: "In daily use on the client system. The source is private.",
     },
     {
       title: "Car Racing Pro",
+      kind: "Game",
       description:
-        "High-performance racing game built with React & HTML5 Canvas. Features a custom game engine (requestAnimationFrame), responsive touch controls, and immersive audio.",
-      tech: "React.js • HTML5 Canvas • CSS • JavaScript",
+        "Racing game built with React and HTML5 Canvas, with a custom game loop, touch controls, and audio.",
+      tech: ["React.js", "HTML5 Canvas", "CSS", "JavaScript"],
       features: [
         "Custom canvas game loop",
         "Touch-friendly controls",
-        "Audio & responsive gameplay",
+        "Audio and responsive gameplay",
       ],
       liveLink: "https://saurabhtilak05.github.io/carracingreact/",
       github: "https://github.com/SaurabhTilak05/carracingreact",
     },
     {
-      title: "Employee Management System",
-      description:
-        "Full-stack employee management app with CRUD operations, Spring Boot REST APIs, React UI, and MySQL via JDBC. Follows MVC with validation and error handling.",
-      tech: "Spring Boot • Spring MVC • React.js • MySQL • JDBC • REST API • Postman",
-      features: [
-        "CRUD employee records",
-        "MVC layer separation",
-        "API testing with Postman",
-      ],
-      github: "https://github.com/SaurabhTilak05/EmployeeManagementSystem",
-    },
-    {
       title: "Diwali Celebration Website",
+      kind: "Frontend",
       description:
-        "A colorful React-based festive website featuring glowing diyas, interactive lights, and smooth animations to celebrate Diwali.",
-      tech: "React.js • CSS • Animation",
+        "Festive React site with glowing diyas, interactive lights, and smooth animations.",
+      tech: ["React.js", "CSS", "Animation"],
       features: [
         "Interactive festive visuals",
         "Smooth CSS animations",
@@ -72,9 +93,10 @@ function Projects() {
     },
     {
       title: "Student Record Management System",
+      kind: "Java",
       description:
-        "Console-based Java application using file handling for maintaining student details with CRUD operations and object-oriented design.",
-      tech: "Java • File Handling • OOPs",
+        "Console Java app that stores student details with file handling and object-oriented design.",
+      tech: ["Java", "File Handling", "OOPs"],
       features: [
         "CRUD with file storage",
         "OOP-based design",
@@ -84,9 +106,10 @@ function Projects() {
     },
     {
       title: "Spring Boot REST API Development",
+      kind: "API",
       description:
-        "Developed RESTful APIs using Spring Boot and MySQL for structured CRUD operations, data validation, and integration testing with Postman.",
-      tech: "Spring Boot • MySQL • REST API • Maven",
+        "RESTful APIs with Spring Boot and MySQL for CRUD, validation, and Postman testing.",
+      tech: ["Spring Boot", "MySQL", "REST API", "Maven"],
       features: [
         "Structured CRUD endpoints",
         "Data validation",
@@ -99,63 +122,99 @@ function Projects() {
   return (
     <section id="projects" className="projects">
       <BackgroundLayer image="skill1.jpg" position="center 42%" />
-      <div className="container fade-in-up">
+      <div className="container">
         <h2 className="projects-title">My Projects</h2>
+        <p className="projects-intro">
+          Client products and applications from the resume, including PostMySiteAI and the live job portal.
+        </p>
 
-        <div className="projects-scroll">
-          {projects.map((p, i) => (
-            <div key={i} className="project-card">
-              {p.image && (
-                <div className="project-image-wrap">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    className="project-image"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-              <div className="project-content">
-                <h3>{p.title}</h3>
-                <p>{p.description}</p>
-                <span className="tech-stack">{p.tech}</span>
-                {p.features && (
-                  <ul className="project-features">
-                    {p.features.map((f, idx) => (
-                      <li key={idx}>{f}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+        <div className="projects-toolbar">
+          <button type="button" className="projects-nav" aria-label="Previous projects" onClick={() => scrollProjects(railRef, -1)}>
+            <FaChevronLeft />
+          </button>
+          <button type="button" className="projects-nav" aria-label="Next projects" onClick={() => scrollProjects(railRef, 1)}>
+            <FaChevronRight />
+          </button>
+        </div>
 
-              <div className="project-links">
-                {p.liveLink && (
-                  <a
-                    href={p.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn"
-                  >
-                    Live <FaExternalLinkAlt className="icon" />
-                  </a>
-                )}
-                {p.github && (
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn github-btn"
-                  >
-                    GitHub <FaGithub className="icon" />
-                  </a>
-                )}
-              </div>
-            </div>
+        <div className="projects-scroll" ref={railRef} tabIndex={0} aria-label="Project list">
+          {projects.map((project, index) => (
+            <Reveal
+              key={project.title}
+              className={`project-card${project.featured ? " is-featured" : ""}`}
+              delay={Math.min(index, 4) * 70}
+            >
+              <ProjectCard project={project} index={index} />
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
   );
+}
+
+function ProjectCard({ project, index }) {
+  return (
+    <>
+      <div className="project-card-head">
+        <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
+        <span className="project-kind">{project.kind}</span>
+      </div>
+
+      {project.image && (
+        <div className="project-image-wrap">
+          <img src={project.image} alt={project.title} className="project-image" loading="lazy" />
+        </div>
+      )}
+
+      <div className="project-main">
+        <h3>{project.title}</h3>
+        <p className="project-desc">{project.description}</p>
+      </div>
+
+      <div className="project-foot">
+        <ul className="project-features">
+          {project.features.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+        <div className="project-tech">
+          {project.tech.map((item) => (
+            <span className="project-chip" key={item}>{item}</span>
+          ))}
+        </div>
+        <ProjectLinks project={project} />
+      </div>
+    </>
+  );
+}
+
+function ProjectLinks({ project }) {
+  return (
+    <div className="project-links">
+      {project.liveLink && (
+        <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="project-action">
+          Live <FaExternalLinkAlt />
+        </a>
+      )}
+      {project.github && (
+        <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-action is-code">
+          GitHub <FaGithub />
+        </a>
+      )}
+      {project.note && <p className="project-note">{project.note}</p>}
+    </div>
+  );
+}
+
+function scrollProjects(railRef, direction) {
+  const rail = railRef.current;
+  if (!rail) return;
+  const card = rail.querySelector(".project-card");
+  const gap = 16;
+  const distance = (card ? card.getBoundingClientRect().width : 340) + gap;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  rail.scrollBy({ left: direction * distance, behavior: reduce ? "auto" : "smooth" });
 }
 
 export default Projects;

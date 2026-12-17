@@ -35,6 +35,12 @@
 }
 
 /* Horizontal scroll rail (matches Projects section behaviour) */
+.certificates-scroll > .reveal {
+  flex: 0 0 min(280px, 82vw);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
 .certificates-scroll {
   display: flex;
   gap: 25px;
@@ -59,8 +65,13 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
+.certificates-scroll > .reveal .certificate-card {
+  width: 100%;
+}
+
 .certificate-card {
-  flex: 0 0 300px;
+  width: 100%;
+  min-width: 0;
   scroll-snap-align: start;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(10px);
@@ -290,19 +301,12 @@
   to { opacity: 1; }
 }
 
-@media (max-width: 992px) {
-  .certificate-card {
-    flex: 0 0 280px;
-  }
-}
-
 @media (max-width: 768px) {
   .certificates-title {
-    font-size: 2rem;
+    font-size: clamp(1.7rem, 7vw, 2rem);
   }
 
   .certificate-card {
-    flex: 0 0 260px;
     padding: 22px 18px;
   }
 
@@ -317,10 +321,19 @@
 
 @media (max-width: 480px) {
   .certificates-scroll {
-    gap: 15px;
+    gap: 14px;
   }
 
-  .certificate-card {
-    flex: 0 0 240px;
+  .certificate-modal-backdrop {
+    padding: 10px;
+  }
+
+  .certificate-modal-head h3 {
+    font-size: 0.95rem;
+  }
+
+  .certificate-modal-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }

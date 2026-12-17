@@ -3,12 +3,18 @@ import "./Certificates.css";
 import CertificateCard from "./CertificateCard";
 import CertificateModal from "./CertificateModal";
 import BackgroundLayer from "./BackgroundLayer";
+import Reveal from "./Reveal";
 
 function Certificates() {
   const base = import.meta.env.BASE_URL;
   const [activeCert, setActiveCert] = useState(null);
 
   const certificates = [
+    {
+      title: "SQL Developer",
+      topic: "Infosys Springboard",
+      file: "SQL Developer.pdf",
+    },
     {
       title: "Java Certificate",
       topic: "Java programming fundamentals",
@@ -23,11 +29,6 @@ function Certificates() {
       title: "Programming in Core Java",
       topic: "Core Java & OOP",
       file: "Programming in Core Java.pdf",
-    },
-    {
-      title: "SQL Developer",
-      topic: "SQL & database development",
-      file: "SQL Developer.pdf",
     },
     {
       title: "Learn JavaScript",
@@ -71,22 +72,23 @@ function Certificates() {
   return (
     <section id="certificates" className="certificates">
       <BackgroundLayer image="skill3.jpg" position="center center" />
-      <div className="container fade-in-up">
+      <div className="container">
         <h2 className="certificates-title">Certificates</h2>
         <p className="certificates-intro">
-          Professional certifications and training credentials that support my
-          Java backend and full-stack development journey. Scroll through the
-          cards and click any one to preview the certificate.
+          Full Stack Java Development from Giri’s TECH HUB, covering Core Java,
+          Spring Boot, REST APIs, React.js, and SQL. SQL Developer is from
+          Infosys Springboard. Open a card to preview the file.
         </p>
 
         <div className="certificates-scroll">
-          {certificates.map((cert) => (
-            <CertificateCard
-              key={cert.file}
-              certificate={cert}
-              url={pdfUrl(cert.file)}
-              onPreview={setActiveCert}
-            />
+          {certificates.map((cert, index) => (
+            <Reveal key={cert.file} delay={index * 50}>
+              <CertificateCard
+                certificate={cert}
+                url={pdfUrl(cert.file)}
+                onPreview={setActiveCert}
+              />
+            </Reveal>
           ))}
         </div>
       </div>

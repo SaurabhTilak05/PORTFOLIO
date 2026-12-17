@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./Contact.css";
 import BackgroundLayer from "./BackgroundLayer";
+import Reveal from "./Reveal";
 import {
   FaPaperPlane,
   FaEnvelope,
@@ -34,7 +35,7 @@ function Contact() {
   return (
     <section id="contact" className="contact">
       <BackgroundLayer image="contact.jpg" position="center center" />
-      <div className="container fade-in-up">
+      <div className="container">
         <h2 className="contact-title">Get In Touch</h2>
         <p className="contact-subtitle">
           I’d love to hear from you! Whether you have a question, project idea, or just want to say hi —
@@ -42,7 +43,7 @@ function Contact() {
         </p>
 
         <div className="contact-layout">
-          <aside className="contact-info">
+          <Reveal as="aside" className="contact-info">
             <h3 className="contact-info-heading">Contact Information</h3>
 
             <ul className="contact-info-list">
@@ -100,9 +101,9 @@ function Contact() {
                 </a>
               </div>
             </div>
-          </aside>
+          </Reveal>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <Reveal as="form" className="contact-form" delay={140} onSubmit={handleSubmit}>
             <div className="form-group">
               <input
                 type="text"
@@ -134,7 +135,7 @@ function Contact() {
             <button type="submit" className="btn send-btn">
               <FaPaperPlane className="icon" /> Send Message
             </button>
-          </form>
+          </Reveal>
         </div>
       </div>
     </section>

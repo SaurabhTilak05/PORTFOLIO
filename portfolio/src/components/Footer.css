@@ -68,8 +68,14 @@
 }
 
 @media (max-width: 768px) {
+  .footer {
+    padding: 28px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
   .footer-text {
     font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 0 8px;
   }
 
   .icon-link {
